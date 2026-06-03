@@ -9,17 +9,18 @@ Interfaz web para gestionar productos del ecommerce. Construida con **Next.js 14
 
 ## ✨ Funcionalidades
 
-- Listado de productos en tarjetas (imagen, precio, stock)
-- Crear producto (imagen automática si no se indica una)
-- Editar y eliminar producto
-- Manejo de estados de carga y errores
+Diseño **"Palma"**: minimalista y elegante, con tipografías Newsreader + Hanken Grotesk y paleta en `oklch`. Dos vistas:
+
+- **Tienda** (`/`) — escaparate público: hero, categorías, grilla de productos (datos reales del backend), secciones editoriales y newsletter.
+- **Admin** (`/admin`) — panel de gestión: estadísticas en vivo, tabla de productos con búsqueda/filtros y formulario lateral para **crear, editar y eliminar** (CRUD completo contra la API).
 
 ---
 
 ## 🧰 Tecnologías
 
 - Next.js 14 (App Router) + React 18
-- Tailwind CSS
+- Tailwind CSS (tokens de diseño en `tailwind.config.js` + `globals.css`)
+- `next/font` (Newsreader + Hanken Grotesk)
 - Fetch API hacia el backend
 
 ---
@@ -29,13 +30,17 @@ Interfaz web para gestionar productos del ecommerce. Construida con **Next.js 14
 ```
 frontend/
 ├── app/
-│   ├── layout.js          # Layout raíz
-│   ├── page.js            # Página principal (lista + CRUD)
-│   └── globals.css        # Estilos Tailwind
+│   ├── layout.js              # Layout raíz + fuentes
+│   ├── globals.css            # Sistema de diseño Palma (tokens, base, componentes)
+│   ├── page.js                # Tienda (escaparate público)
+│   └── admin/page.js          # Panel de administración (CRUD)
 ├── components/
-│   ├── ProductForm.js     # Formulario crear/editar
-│   └── ProductCard.js     # Tarjeta de producto
-└── lib/api.js             # Cliente HTTP hacia el backend
+│   ├── icons.js               # Iconos SVG compartidos
+│   ├── store/                 # Header, Footer, ProductCard (tienda)
+│   └── admin/                 # Sidebar, ProductTable, ProductFormPanel
+└── lib/
+    ├── api.js                 # Cliente HTTP hacia el backend
+    └── format.js              # Formato de precios
 ```
 
 ---
