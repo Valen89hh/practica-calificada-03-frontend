@@ -43,10 +43,10 @@ export default function Sidebar({ productCount = 0 }) {
           Ver la tienda
         </Link>
         <div className="side-user">
-          <div className="avatar">MR</div>
+          <div className="avatar">RV</div>
           <div>
-            <div className="nm">María Ríos</div>
-            <div className="rl">Administradora</div>
+            <div className="nm">Rodrigo Vasquez</div>
+            <div className="rl">Administrador</div>
           </div>
         </div>
       </div>
