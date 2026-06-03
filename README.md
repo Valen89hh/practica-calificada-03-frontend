@@ -11,7 +11,7 @@ Interfaz web para gestionar productos del ecommerce. Construida con **Next.js 14
 
 Diseño **"Palma"**: minimalista y elegante, con tipografías Newsreader + Hanken Grotesk y paleta en `oklch`. Dos vistas:
 
-- **Tienda** (`/`) — escaparate público: hero, categorías, grilla de productos (datos reales del backend), secciones editoriales y newsletter.
+- **Tienda** (`/`) — escaparate público renderizado en el **servidor (SSR)** para mejor SEO. La grilla de productos se obtiene en el servidor y se transmite con **React Suspense (streaming)**: el hero y el resto de la página llegan al instante, y los productos se inyectan al terminar la consulta (con un esqueleto de carga mientras tanto). La interactividad puntual (chips de filtro, imágenes con fallback, newsletter) está aislada en Client Components.
 - **Admin** (`/admin`) — panel de gestión: estadísticas en vivo, tabla de productos con búsqueda/filtros y formulario lateral para **crear, editar y eliminar** (CRUD completo contra la API).
 
 ---

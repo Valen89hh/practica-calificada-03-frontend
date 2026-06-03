@@ -1,45 +1,40 @@
-'use client';
-
-import { useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import Header from '@/components/store/Header';
 import Footer from '@/components/store/Footer';
-import ProductCard from '@/components/store/ProductCard';
-import { getProducts } from '@/lib/api';
+import FilterChips from '@/components/store/FilterChips';
+import FallbackImage from '@/components/store/FallbackImage';
+import NewsletterForm from '@/components/store/NewsletterForm';
+import ProductsSection from '@/components/store/ProductsSection';
+import ProductsSkeleton from '@/components/store/ProductsSkeleton';
 import { IconArrow, IconBox, IconCheck, IconLeaf } from '@/components/icons';
 
-const FILTERS = ['Todo', 'Novedades', 'Más vendidos', 'Oferta'];
+// Metadatos específicos del escaparate (SEO).
+export const metadata = {
+  title: 'Palma — Objetos honestos para la vida diaria',
+  description:
+    'Tienda de objetos útiles y duraderos: cocina, iluminación, mobiliario, textil y cerámica. Diseño sereno, materiales nobles y precios justos.',
+  openGraph: {
+    title: 'Palma — Tienda',
+    description: 'Objetos honestos para la vida diaria.',
+    type: 'website',
+  },
+};
+
+// Render dinámico por petición: los productos se obtienen en el servidor en cada visita.
+export const dynamic = 'force-dynamic';
+
 const CATEGORIES = ['Cocina', 'Iluminación', 'Mobiliario', 'Textil', 'Papelería', 'Cerámica'];
 
-// Imágenes reales (Unsplash) para las secciones editoriales del escaparate.
+// Imágenes editoriales (Unsplash) con degradado a Picsum si fallan (ver FallbackImage).
 const IMG = {
   heroMain: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=900&q=80',
   heroDetail: 'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=500&q=80',
   editorial: 'https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?auto=format&fit=crop&w=900&q=80',
 };
 
-// Si una imagen externa falla, degradamos a una imagen siempre disponible (Picsum).
-function imgFallback(seed) {
-  return (e) => {
-    e.currentTarget.onerror = null;
-    e.currentTarget.src = `https://picsum.photos/seed/${seed}/800/1000`;
-  };
-}
-
 const fill = { width: '100%', height: '100%', objectFit: 'cover' };
 
 export default function Tienda() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [activeFilter, setActiveFilter] = useState('Todo');
-
-  useEffect(() => {
-    getProducts()
-      .then(setProducts)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
   return (
     <>
       <Header />
@@ -75,12 +70,10 @@ export default function Tienda() {
 
           <div className="hero-art">
             <div className="ph main">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.heroMain} alt="Composición editorial de objetos para el hogar" style={fill} onError={imgFallback('palma-hero')} />
+              <FallbackImage src={IMG.heroMain} fallbackSeed="palma-hero" alt="Composición editorial de objetos para el hogar" style={fill} />
             </div>
             <div className="ph float">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.heroDetail} alt="Detalle de producto" style={fill} onError={imgFallback('palma-detalle')} />
+              <FallbackImage src={IMG.heroDetail} fallbackSeed="palma-detalle" alt="Detalle de producto" style={fill} />
             </div>
             <span className="hero-tag">
               <span className="dot" />
@@ -99,7 +92,7 @@ export default function Tienda() {
         </div>
       </div>
 
-      {/* DESTACADOS — productos reales del backend */}
+      {/* DESTACADOS — productos del backend, transmitidos vía Suspense */}
       <section style={{ padding: '80px 0' }} id="destacados">
         <div className="wrap">
           <div className="sec-head">
@@ -109,38 +102,12 @@ export default function Tienda() {
                 Productos destacados
               </h2>
             </div>
-            <div className="flex" style={{ gap: 8 }}>
-              {FILTERS.map((f) => (
-                <button
-                  key={f}
-                  className={`chip ${activeFilter === f ? 'active' : ''}`}
-                  onClick={() => setActiveFilter(f)}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+            <FilterChips />
           </div>
 
-          {loading && <p className="text-muted">Cargando productos…</p>}
-          {error && (
-            <div
-              style={{ background: 'var(--amber-soft)', color: 'oklch(0.5 0.1 70)', borderRadius: 'var(--r-md)', padding: 16, border: '1px solid oklch(0.88 0.05 80)' }}
-            >
-              No se pudieron cargar los productos: {error}
-              <br />
-              <span style={{ fontSize: 13 }}>Verifica que el backend esté activo y NEXT_PUBLIC_API_URL sea correcto.</span>
-            </div>
-          )}
-          {!loading && !error && products.length === 0 && (
-            <p className="text-muted">Aún no hay productos. Agrégalos desde el panel de administración.</p>
-          )}
-
-          <div className="prod-grid">
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+          <Suspense fallback={<ProductsSkeleton />}>
+            <ProductsSection />
+          </Suspense>
         </div>
       </section>
 
@@ -148,8 +115,7 @@ export default function Tienda() {
       <section style={{ background: 'var(--green-soft)' }}>
         <div className="wrap editorial-grid">
           <div className="ph" style={{ aspectRatio: '5/4', borderRadius: 'var(--r-lg)' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={IMG.editorial} alt="Ambiente del taller Palma" style={fill} onError={imgFallback('palma-editorial')} />
+            <FallbackImage src={IMG.editorial} fallbackSeed="palma-editorial" alt="Ambiente del taller Palma" style={fill} />
           </div>
           <div style={{ padding: '78px 0' }}>
             <span className="eyebrow">Nuestra filosofía</span>
@@ -190,17 +156,16 @@ export default function Tienda() {
                 Recibe novedades, ediciones limitadas y un 10% en tu primera compra.
               </p>
             </div>
-            <form className="news-form" onSubmit={(e) => e.preventDefault()}>
-              <input type="email" placeholder="tu@correo.com" />
-              <button className="btn btn-primary">Suscribirme</button>
-            </form>
+            <NewsletterForm />
           </div>
         </div>
       </section>
 
       <Footer />
 
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px; align-items: center; }
         .hero-title { font-weight: 300; font-size: clamp(46px, 5.2vw, 74px); line-height: 1.02; letter-spacing: -0.025em; margin-top: 20px; }
         .hero-art { position: relative; }
@@ -236,7 +201,9 @@ export default function Tienda() {
           .news-form input { width: 100%; }
         }
         @media (max-width: 520px) { .prod-grid { grid-template-columns: 1fr; } }
-      ` }} />
+      `,
+        }}
+      />
     </>
   );
 }
