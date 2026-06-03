@@ -59,7 +59,6 @@ export default function ProductTable({ products, selectedId, onSelect, onDelete 
               <tr key={p.id} className={selectedId === p.id ? 'sel' : ''} onClick={() => onSelect(p)}>
                 <td>
                   <div className="prod">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className="pic" src={p.image_url || 'https://picsum.photos/80'} alt={p.name} />
                     <div>
                       <div className="nm">{p.name}</div>

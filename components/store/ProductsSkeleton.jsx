@@ -1,4 +1,3 @@
-// Esqueleto que se muestra mientras el servidor transmite los productos (fallback de <Suspense>).
 export default function ProductsSkeleton() {
   return (
     <div className="prod-grid">

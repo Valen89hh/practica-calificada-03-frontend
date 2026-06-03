@@ -8,7 +8,6 @@ import ProductsSection from '@/components/store/ProductsSection';
 import ProductsSkeleton from '@/components/store/ProductsSkeleton';
 import { IconArrow, IconBox, IconCheck, IconLeaf } from '@/components/icons';
 
-// Metadatos específicos del escaparate (SEO).
 export const metadata = {
   title: 'Palma — Objetos honestos para la vida diaria',
   description:
@@ -20,12 +19,10 @@ export const metadata = {
   },
 };
 
-// Render dinámico por petición: los productos se obtienen en el servidor en cada visita.
 export const dynamic = 'force-dynamic';
 
 const CATEGORIES = ['Cocina', 'Iluminación', 'Mobiliario', 'Textil', 'Papelería', 'Cerámica'];
 
-// Imágenes editoriales (Unsplash) con degradado a Picsum si fallan (ver FallbackImage).
 const IMG = {
   heroMain: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=900&q=80',
   heroDetail: 'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=500&q=80',
@@ -39,7 +36,6 @@ export default function Tienda() {
     <>
       <Header />
 
-      {/* HERO */}
       <section style={{ padding: '70px 0 84px' }}>
         <div className="wrap hero-grid">
           <div>
@@ -83,7 +79,6 @@ export default function Tienda() {
         </div>
       </section>
 
-      {/* STRIP de categorías */}
       <div style={{ borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', background: 'var(--surface)' }}>
         <div className="wrap strip-row">
           {CATEGORIES.map((c) => (
@@ -92,7 +87,6 @@ export default function Tienda() {
         </div>
       </div>
 
-      {/* DESTACADOS — productos del backend, transmitidos vía Suspense */}
       <section style={{ padding: '80px 0' }} id="destacados">
         <div className="wrap">
           <div className="sec-head">
@@ -111,7 +105,6 @@ export default function Tienda() {
         </div>
       </section>
 
-      {/* EDITORIAL */}
       <section style={{ background: 'var(--green-soft)' }}>
         <div className="wrap editorial-grid">
           <div className="ph" style={{ aspectRatio: '5/4', borderRadius: 'var(--r-lg)' }}>
@@ -135,7 +128,6 @@ export default function Tienda() {
         </div>
       </section>
 
-      {/* VALORES */}
       <section style={{ padding: '80px 0' }}>
         <div className="wrap values-grid">
           <Value icon={<IconBox />} title="Envío cuidado" text="Embalaje reciclable y seguimiento en cada pedido, con entrega en 24–72 h." />
@@ -144,7 +136,6 @@ export default function Tienda() {
         </div>
       </section>
 
-      {/* NEWSLETTER */}
       <section style={{ padding: '0 0 80px' }}>
         <div className="wrap">
           <div className="news">

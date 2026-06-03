@@ -1,6 +1,3 @@
-// Iconos SVG (estilo lineal) usados en toda la app Palma.
-// Cada uno hereda color con currentColor y el tamaño base de la clase .i
-
 export const IconSearch = (p) => (
   <svg className="i" viewBox="0 0 24 24" {...p}><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
 );

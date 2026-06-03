@@ -1,9 +1,6 @@
 import ProductCard from './ProductCard';
 import { getProducts } from '@/lib/api';
 
-// Server Component asíncrono: obtiene los productos EN EL SERVIDOR.
-// Al ir envuelto en <Suspense> en la página, su contenido se transmite (streaming)
-// cuando la consulta termina, sin bloquear el render del resto de la página.
 export default async function ProductsSection() {
   let products = [];
   let error = '';

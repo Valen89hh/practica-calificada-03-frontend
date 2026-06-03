@@ -7,7 +7,6 @@ export default function ProductCard({ product }) {
   return (
     <article className="card group flex flex-col">
       <div className="thumb">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.image_url || 'https://picsum.photos/400'}
           alt={product.name}
