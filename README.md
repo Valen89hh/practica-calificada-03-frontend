@@ -50,8 +50,8 @@ frontend/
 Requisitos: Node.js 18+ y el **backend corriendo** (local o en Render).
 
 ```bash
-git clone https://github.com/<tu-usuario>/ecommerce-frontend.git
-cd ecommerce-frontend
+git clone https://github.com/Valen89hh/practica-calificada-03-frontend.git
+cd practica-calificada-03-frontend
 npm install
 
 cp .env.example .env.local   # Windows: copy .env.example .env.local
@@ -61,7 +61,7 @@ cp .env.example .env.local   # Windows: copy .env.example .env.local
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
-> En producción, apunta a tu backend en Render: `https://<tu-api>.onrender.com`
+> En producción, apunta a tu backend en Render: `https://practica-calificada-03-backend.onrender.com`
 
 ```bash
 npm run dev
@@ -74,9 +74,9 @@ App en **http://localhost:3000**
 
 1. **Add New → Project** → importa este repo.
 2. Variable de entorno:
-   - `NEXT_PUBLIC_API_URL` = `https://<tu-api>.onrender.com`
+   - `NEXT_PUBLIC_API_URL` = `https://practica-calificada-03-backend.onrender.com`
 3. Deploy.
 
 > Importante: una vez tengas la URL de Vercel, ponla en la variable `CORS_ORIGIN` del backend (Render) y redeploya, o el navegador bloqueará las peticiones por CORS.
 
-URL del frontend en línea: `https://<completar>.vercel.app`
+URL del frontend en línea: `https://practica-calificada-03-frontend.vercel.app`
