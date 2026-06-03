@@ -108,7 +108,7 @@ export default function ProductTable({ products, selectedId, onSelect, onDelete 
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
         .table-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
         .search { flex: 1; display: flex; align-items: center; gap: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 9px 13px; color: var(--muted); }
@@ -137,7 +137,7 @@ export default function ProductTable({ products, selectedId, onSelect, onDelete 
         .pager { display: flex; gap: 6px; }
         .pager button { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; color: var(--ink-soft); }
         .pager button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-      `}</style>
+      ` }} />
     </div>
   );
 }

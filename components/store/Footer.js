@@ -31,14 +31,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
         .foot-col h4 { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
         .foot-col a { display: block; font-size: 14.5px; color: var(--ink-soft); padding: 5px 0; }
         .foot-col a:hover { color: var(--green-deep); }
         .foot-bottom { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 24px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--muted); }
         @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
-      `}</style>
+      ` }} />
     </footer>
   );
 }

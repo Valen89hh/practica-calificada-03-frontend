@@ -29,7 +29,7 @@ export default function ProductCard({ product }) {
         </button>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .card .thumb { aspect-ratio: 1; border-radius: var(--r-md); margin-bottom: 14px; position: relative; transition: transform .25s ease; background: var(--surface-2); }
         .card:hover .thumb { transform: translateY(-4px); }
         .card .fav { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; background: oklch(1 0 0 / 0.85); border-radius: 50%; display: grid; place-items: center; color: var(--muted); opacity: 0; transition: opacity .2s; backdrop-filter: blur(4px); }
@@ -42,7 +42,7 @@ export default function ProductCard({ product }) {
         .card .add:hover { background: var(--green); color: #fff; border-color: var(--green); }
         .tag-corner { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--surface); padding: 5px 9px; border-radius: 999px; color: var(--green-deep); }
         .tag-corner.sale { color: oklch(0.55 0.14 25); }
-      `}</style>
+      ` }} />
     </article>
   );
 }

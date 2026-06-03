@@ -10,6 +10,23 @@ import { IconArrow, IconBox, IconCheck, IconLeaf } from '@/components/icons';
 const FILTERS = ['Todo', 'Novedades', 'Más vendidos', 'Oferta'];
 const CATEGORIES = ['Cocina', 'Iluminación', 'Mobiliario', 'Textil', 'Papelería', 'Cerámica'];
 
+// Imágenes reales (Unsplash) para las secciones editoriales del escaparate.
+const IMG = {
+  heroMain: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=900&q=80',
+  heroDetail: 'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=500&q=80',
+  editorial: 'https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?auto=format&fit=crop&w=900&q=80',
+};
+
+// Si una imagen externa falla, degradamos a una imagen siempre disponible (Picsum).
+function imgFallback(seed) {
+  return (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = `https://picsum.photos/seed/${seed}/800/1000`;
+  };
+}
+
+const fill = { width: '100%', height: '100%', objectFit: 'cover' };
+
 export default function Tienda() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,10 +75,12 @@ export default function Tienda() {
 
           <div className="hero-art">
             <div className="ph main">
-              <span>foto editorial · vertical</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={IMG.heroMain} alt="Composición editorial de objetos para el hogar" style={fill} onError={imgFallback('palma-hero')} />
             </div>
             <div className="ph float">
-              <span>detalle</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={IMG.heroDetail} alt="Detalle de producto" style={fill} onError={imgFallback('palma-detalle')} />
             </div>
             <span className="hero-tag">
               <span className="dot" />
@@ -129,7 +148,8 @@ export default function Tienda() {
       <section style={{ background: 'var(--green-soft)' }}>
         <div className="wrap editorial-grid">
           <div className="ph" style={{ aspectRatio: '5/4', borderRadius: 'var(--r-lg)' }}>
-            <span>foto ambiente · horizontal</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={IMG.editorial} alt="Ambiente del taller Palma" style={fill} onError={imgFallback('palma-editorial')} />
           </div>
           <div style={{ padding: '78px 0' }}>
             <span className="eyebrow">Nuestra filosofía</span>
@@ -180,7 +200,7 @@ export default function Tienda() {
 
       <Footer />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px; align-items: center; }
         .hero-title { font-weight: 300; font-size: clamp(46px, 5.2vw, 74px); line-height: 1.02; letter-spacing: -0.025em; margin-top: 20px; }
         .hero-art { position: relative; }
@@ -216,7 +236,7 @@ export default function Tienda() {
           .news-form input { width: 100%; }
         }
         @media (max-width: 520px) { .prod-grid { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
     </>
   );
 }

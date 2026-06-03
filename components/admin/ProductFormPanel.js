@@ -143,7 +143,7 @@ export default function ProductFormPanel({ editing, onSubmit, onCancel }) {
         </div>
       </form>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); position: sticky; top: 26px; }
         .form-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 20px; border-bottom: 1px solid var(--line); }
         .form-head h2 { font-size: 17px; font-weight: 600; }
@@ -172,7 +172,7 @@ export default function ProductFormPanel({ editing, onSubmit, onCancel }) {
         .form-foot .btn { flex: 1; justify-content: center; }
         .hr { height: 1px; background: var(--line-soft); margin: 4px 0 18px; }
         .sec-t { font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 2px 0 13px; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

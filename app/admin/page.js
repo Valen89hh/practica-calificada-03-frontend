@@ -112,7 +112,7 @@ export default function Admin() {
         </div>
       </main>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         body { background: var(--surface-2); }
         .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
         main { padding: 26px 30px 40px; }
@@ -130,7 +130,7 @@ export default function Admin() {
           .panel { grid-template-columns: 1fr; }
           .stats { grid-template-columns: repeat(2, 1fr); }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }
@@ -141,14 +141,14 @@ function StatCard({ k, v, d, cls = '' }) {
       <div className="k">{k}</div>
       <div className="v">{v}</div>
       <div className={`d ${cls}`}>{d}</div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .stat-c { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 20px; }
         .stat-c .k { font-size: 12.5px; color: var(--muted); font-weight: 500; }
         .stat-c .v { font-size: 27px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; }
         .stat-c .d { font-size: 12px; font-weight: 600; margin-top: 4px; display: inline-flex; gap: 4px; align-items: center; }
         .stat-c .d.up { color: var(--green-deep); }
         .stat-c .d.down { color: oklch(0.55 0.13 25); }
-      `}</style>
+      ` }} />
     </div>
   );
 }

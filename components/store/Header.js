@@ -54,7 +54,7 @@ export default function Header() {
         </div>
       </header>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .menu-link { font-size: 14.5px; font-weight: 500; color: var(--ink-soft); position: relative; padding: 4px 0; }
         .menu-link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 1.5px; background: var(--green); transition: right .22s ease; }
         .menu-link:hover { color: var(--ink); }
@@ -63,7 +63,7 @@ export default function Header() {
         .icon-btn:hover { background: var(--surface); border-color: var(--line); }
         .cart-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 8px 7px 14px; font-size: 13.5px; font-weight: 600; background: var(--surface); }
         .cart-pill .count { background: var(--green); color: #fff; font-size: 12px; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px; }
-      `}</style>
+      ` }} />
     </>
   );
 }

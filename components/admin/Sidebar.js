@@ -51,7 +51,7 @@ export default function Sidebar({ productCount = 0 }) {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         aside { background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 22px 16px; position: sticky; top: 0; height: 100vh; }
         .side-brand { font-family: var(--font-serif), serif; font-size: 22px; letter-spacing: 0.02em; display: flex; align-items: center; gap: 9px; padding: 6px 10px 22px; }
         .side-brand .mark { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, var(--green) 0 46%, var(--green-deep) 60% 100%); }
@@ -69,7 +69,7 @@ export default function Sidebar({ productCount = 0 }) {
         .side-user .rl { font-size: 12px; color: var(--muted); }
         .store-link { display: flex; align-items: center; gap: 10px; padding: 9px 12px; font-size: 13.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r-sm); margin-bottom: 10px; }
         .store-link:hover { color: var(--green-deep); border-color: var(--green-line); }
-      `}</style>
+      ` }} />
     </aside>
   );
 }
